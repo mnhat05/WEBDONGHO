@@ -1,0 +1,9 @@
+Require local
+Options -Indexes
+
+RewriteEngine On
+RewriteRule (^|/)\.git(/|$) - [F,NC]
+
+<FilesMatch "(?i)\.(sql|md)$">
+    Require all denied
+</FilesMatch>
