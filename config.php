@@ -12,7 +12,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) {
 }
 
 define('DB_HOST', '127.0.0.1');
-define('DB_NAME', 'watch_store');
+define('DB_NAME', 'cua_hang_dong_ho');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 

@@ -8,10 +8,24 @@ Dự án website bán đồng hồ chính hãng bằng PHP thuần + MySQL, ch�
 
 1. Copy thư mục `Website DONG HO` vào `htdocs/`
 2. Khởi động Apache + MySQL trong XAMPP Control Panel
-3. Vào **phpMyAdmin** → Import file `database.sql` (hoặc chạy từng lệnh trong SQL tab)
+3. Khi cài mới, nhập `database.sql` trong phpMyAdmin. Nếu đã có `watch_store`, hãy làm theo hướng dẫn chuyển dữ liệu bên dưới trước khi nhập SQL.
 4. Truy cập: `http://localhost/Website%20DONG%20HO/`
 
 ---
+
+## Cơ sở dữ liệu và use case
+
+Xem [sơ đồ quan hệ, dữ liệu và use case theo từng màn hình](CSDL-USECASE.md). Cấu hình PHP sử dụng `cua_hang_dong_ho`. Khi cài mới, dữ liệu mẫu chỉ được nạp nếu cả bốn bảng đều trống.
+
+### Chuyển dữ liệu từ watch_store trên XAMPP
+
+Nếu đã chuyển xong, không cần chạy lại. Trên máy còn dùng CSDL cũ, sao lưu CSDL cùng thư mục ảnh và tạm dừng thao tác ghi. Giữ MySQL chạy. Mở PowerShell trong thư mục chứa `database.sql` và chạy lệnh sau.
+
+```powershell
+C:\xampp\mysql\bin\mysql.exe -uroot --default-character-set=utf8mb4 --abort-source-on-error -e "source chuyen_du_lieu.sql"
+```
+
+Thêm `-p` nếu MySQL yêu cầu mật khẩu. Tệp chuyển dữ liệu dùng lệnh `SOURCE` của trình dòng lệnh MariaDB, tự nạp cấu trúc và bỏ qua dữ liệu mẫu. Nếu một trong các bảng đích đã có dữ liệu, thao tác sao chép sẽ được bỏ qua. Kiểm tra số bản ghi trước khi mở lại website. CSDL cũ được giữ nguyên. Hai CSDL không tự đồng bộ sau khi chuyển.
 
 ## Tài khoản demo
 
@@ -34,7 +48,8 @@ Dự án website bán đồng hồ chính hãng bằng PHP thuần + MySQL, ch�
 | Khóa/mở khóa tài khoản | ✅ | — | — |
 | Mua sắm, giỏ hàng, đặt hàng | ✅ | ✅ | ✅ |
 | Xem lịch sử đơn hàng cá nhân | ✅ | ✅ | ✅ |
-| Hủy đơn hàng đang chờ | — | — | ✅ |
+| Hủy đơn cá nhân đang chờ trong trang chi tiết | — | — | ✅ |
+| Hủy đơn chưa kết thúc trong quản lý đơn hàng | ✅ | ✅ | — |
 
 ---
 
@@ -90,7 +105,7 @@ watch-store/
 ## Hạn chế đã biết
 
 - Không có cổng thanh toán online (chỉ COD)
-- Khi thêm hoặc sửa sản phẩm, Admin có thể chọn ảnh JPG, PNG hoặc WebP tối đa 5 MB. Ảnh được lưu trong `assets/products/`, đường dẫn được ghi vào `products.image`. Nếu không chọn tệp, biểu mẫu dùng đường dẫn hiện có hoặc URL HTTPS đã nhập. Khi sao lưu, hãy sao chép cả thư mục ảnh và database.
+- Khi thêm hoặc sửa sản phẩm, Admin có thể chọn ảnh JPG, PNG hoặc WebP tối đa 5 MB. Ảnh được lưu trong `assets/products/`, đường dẫn được ghi vào `san_pham.hinh_anh`. Nếu không chọn tệp, biểu mẫu dùng đường dẫn hiện có hoặc URL HTTPS đã nhập. Khi sao lưu, hãy sao chép cả thư mục ảnh và database.
 - Không có email xác nhận đơn hàng
 - Không có phân trang (toàn bộ dữ liệu load một lần)
 - Không có đặt lại mật khẩu

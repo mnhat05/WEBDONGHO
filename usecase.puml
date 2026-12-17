@@ -1,0 +1,57 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam actorStyle awesome
+title Thời Gian • Ca sử dụng theo vai trò
+
+actor "Người truy cập" as Visitor
+actor "Khách vãng lai" as Guest
+actor "Thành viên" as Member
+actor "Khách hàng" as Customer
+actor "Nhân viên" as Staff
+actor "Quản trị viên" as Admin
+Guest --|> Visitor
+Member --|> Visitor
+Customer --|> Member
+Staff --|> Member
+Admin --|> Staff
+
+rectangle "Website bán đồng hồ Thời Gian" {
+  package "Cửa hàng" {
+    usecase "UC01 Tìm và lọc sản phẩm" as Browse
+    usecase "UC02 Xem chi tiết sản phẩm" as Detail
+    usecase "UC03 Quản lý giỏ hàng" as Cart
+  }
+  package "Tài khoản và mua hàng" {
+    usecase "UC04 Đăng ký" as Register
+    usecase "UC05 Đăng nhập" as Login
+    usecase "UC06 Đặt hàng COD" as Checkout
+    usecase "UC07 Xem lịch sử và chi tiết đơn" as History
+    usecase "UC08 Hủy đơn cá nhân" as Cancel
+    usecase "UC09 Đăng xuất" as Logout
+  }
+  package "Quản trị" {
+    usecase "UC10 Xem thống kê" as Dashboard
+    usecase "UC11 Quản lý đơn hàng" as Orders
+    usecase "UC12 Thêm hoặc sửa sản phẩm" as Products
+    usecase "UC13 Lọc, ẩn hoặc hiện sản phẩm" as Visibility
+    usecase "UC14 Quản lý tài khoản và phân quyền" as Accounts
+  }
+}
+Visitor -- Browse
+Visitor -- Detail
+Visitor -- Cart
+Guest -- Register
+Guest -- Login
+Member -- Checkout
+Member -- History
+Member -- Logout
+Customer -- Cancel
+Cancel ..> History : <<extend>>\n[đơn của mình đang chờ xác nhận]
+Staff -- Dashboard
+Staff -- Orders
+Admin -- Products
+Admin -- Visibility
+Admin -- Accounts
+@enduml
